@@ -909,5 +909,29 @@
       }
     })();
   </script>
+  <!-- Lagu Slam Dunk: pemutar YouTube resmi (embed), dimuat saat diklik -->
+  <div id="musicWidget" class="fixed bottom-4 left-4 z-30 flex flex-col items-start gap-2">
+    <div id="musicPanel" class="hidden w-[260px] rounded-2xl overflow-hidden bg-surface-elevated hairline shadow-2xl">
+      <div id="musicFrame" class="w-[260px] h-[200px] bg-black"></div>
+      <div class="px-3 py-2 text-[11px] text-slate-300">Kimi ga Suki da to Sakebitai — BAAD</div>
+    </div>
+    <button id="musicBtn" type="button" aria-expanded="false" class="cursor-pointer h-11 px-4 rounded-full bg-accent-orange text-white text-xs font-semibold shadow-lg">▶ Lagu Slam Dunk</button>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('musicBtn');
+      var panel = document.getElementById('musicPanel');
+      var frame = document.getElementById('musicFrame');
+      btn.addEventListener('click', function () {
+        var open = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !open);
+        frame.innerHTML = open
+          ? '<iframe width="260" height="200" src="https://www.youtube-nocookie.com/embed/JzurtO4yHrM?autoplay=1&loop=1&playlist=JzurtO4yHrM&playsinline=1" title="Kimi ga Suki da to Sakebitai" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" frameborder="0"></iframe>'
+          : '';
+        btn.textContent = open ? '■ Matikan Lagu' : '▶ Lagu Slam Dunk';
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    })();
+  </script>
 </body>
 </html>
